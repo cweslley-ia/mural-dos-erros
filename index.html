@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<title>Mural dos erros da casa</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#00693e">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Mural">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<meta property="og:title" content="Mural dos erros da casa">
+<meta property="og:description" content="Registre e comente os erros da casa">
+<meta property="og:type" content="website">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#dcebe0,#0b1610);--card:light-dark(#fff,#16261c);--ink:light-dark(#10221a,#e9f3ec);--soft:light-dark(#4b6155,#a3b8ab);--line:light-dark(#b9cfc0,#2d4436);--green:light-dark(#00693e,#004f2f);--link:light-dark(#00693e,#7fdcac);--yel:#ffd21f;--red:light-dark(#b3261e,#ff9c90)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Barlow,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Barlow Condensed","Arial Narrow",sans-serif;font-weight:700;line-height:1.05;margin:0;text-wrap:balance;overflow-wrap:anywhere}p{margin:0;overflow-wrap:anywhere}
+.in{max-width:1240px;margin:auto;padding-inline:max(16px,4vw)}
+button,select,input,textarea{font:inherit;color:inherit}
+button{min-height:44px;border:1.5px solid var(--line);background:var(--card);border-radius:6px;padding:8px 16px;font-weight:600;cursor:pointer}
+button.go{background:var(--yel);border-color:var(--yel);color:#10221a}button.bad{color:var(--red)}button:disabled{opacity:.55;cursor:default}
+input,select,textarea{width:100%;min-height:44px;font-size:16px;background:var(--bg);border:1.5px solid var(--line);border-radius:6px;padding:9px 12px}
+textarea{resize:vertical;display:block}:focus-visible{outline:3px solid #2b7fff;outline-offset:2px}
+[hidden]{display:none!important}.soft{color:var(--soft);font-size:14px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+
+<style>
+header{background:var(--green);color:#fff;padding-top:calc(clamp(20px,4vw,44px) + env(safe-area-inset-top,0px))}
+header .in{display:grid;gap:22px clamp(24px,5vw,72px);grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);align-items:center;padding-bottom:clamp(22px,4vw,44px)}
+h1{font-size:clamp(34px,5vw,52px)}header p{margin-top:10px;max-width:46ch}
+.act{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}.act .alt{background:transparent;color:#fff;border-color:#fff8}
+.sign{background:#fff;color:#00693e;border-radius:12px;padding:clamp(16px,2.6vw,28px);box-shadow:inset 0 0 0 5px #fff,inset 0 0 0 8px #00693e,0 8px 0 #0003;text-align:center;font:700 clamp(21px,3vw,31px)/1.1 "Barlow Condensed","Arial Narrow",sans-serif}
+#dig{display:flex;justify-content:center;gap:8px;margin:12px 0}
+#dig b{background:#10221a;color:#fff;border-radius:6px;width:1.02em;font-size:clamp(68px,11vw,116px);line-height:1.12;background-image:linear-gradient(#0000 49.3%,#000 49.3% 50.7%,#ffffff14 50.7%)}
+.sign small{display:block;margin-top:12px;font:500 15px/1.35 Barlow,sans-serif;color:#10221a}
+.haz{height:14px;background:repeating-linear-gradient(-45deg,#ffd21f 0 16px,#10221a 16px 32px)}
+@media(max-width:640px){header .in{grid-template-columns:minmax(0,1fr)}}
+</style>
+<header><div class="in"><div>
+<h1>Mural dos erros da casa</h1>
+<p>Fotografou, registrou. Diga quem foi ou deixe o caso em aberto.</p>
+<div class="act"><button class="go" id="new">Registrar um erro</button><button class="alt" id="ppl">Moradores</button></div></div>
+<div class="sign" aria-live="polite">Esta casa está há<div id="dig"><b>–</b><b>–</b></div><span id="unit">dias sem erros</span><small id="rec">A contagem começa no primeiro registro.</small></div>
+</div><div class="haz"></div></header>
+
+<style>
+main{padding-block:22px 64px}
+.bar{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1fr);gap:12px}.bar label,form label,.f{display:block;font-weight:600;font-size:14px}
+.bar input,.bar select{background:var(--card);margin-top:4px}.bar label:first-child{grid-column:span 1}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 18px}
+.chips button{border-radius:99px;padding:6px 14px}.chips button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+#note{background:var(--yel);color:#10221a;border-radius:6px;padding:12px 16px;margin-bottom:16px;font-weight:500}
+#grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:18px;align-items:start}
+.c{display:flex;flex-direction:column;width:100%;padding:0;border:0;text-align:left;font-weight:400;overflow:hidden;box-shadow:0 3px 0 var(--line)}
+.c .ph{position:relative;display:block;width:100%;aspect-ratio:4/3;background:var(--line)}.c img{width:100%;height:100%;object-fit:cover;display:block}
+.c .ph i{position:absolute;right:8px;bottom:8px;background:#10221a;color:#fff;border-radius:4px;padding:1px 8px;font:600 13px/1.6 Barlow,sans-serif}
+.c .tx{display:grid;gap:8px;padding:14px 16px 16px}.c h3{font-size:25px}
+.who{display:flex;flex-wrap:wrap;gap:6px}.tag{color:#fff;border-radius:4px;padding:2px 9px;font-size:14px;font-weight:600;overflow-wrap:anywhere}.tag.q{background:var(--yel);color:#10221a}.tag.ok{background:none;color:var(--link);box-shadow:inset 0 0 0 1.5px currentColor}
+.last{border-top:1px solid var(--line);padding-top:8px;font-size:15px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
+#empty{background:var(--card);border-radius:8px;padding:clamp(28px,6vw,64px) 20px;text-align:center}#empty h2{font-size:32px}#empty p{margin:10px auto 18px;max-width:48ch}
+@media(max-width:600px){.bar{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.bar label:first-child{grid-column:1/-1}}
+</style>
+<main class="in">
+<div id="note" role="status" hidden></div>
+<div class="bar"><label>Buscar<input id="fq" type="search" placeholder="Copo, sofá, torneira…"></label>
+<label>Cômodo<select id="fr"></select></label>
+<label>Situação<select id="fs"><option value="">Todas</option><option value="open">Em aberto</option><option value="done">Resolvidos</option></select></label></div>
+<div class="chips" id="fw" aria-label="Filtrar por quem errou"></div>
+<div id="grid"></div>
+<div id="empty"><h2 id="eh">Abrindo o mural…</h2><p id="ep"></p><button id="eb" hidden></button></div>
+</main>
+
+<style>
+dialog{width:min(640px,calc(100% - 20px));max-width:none;max-height:calc(100% - 20px);border:0;border-radius:10px;padding:0;background:var(--card);color:var(--ink);overflow-y:auto;overscroll-behavior:contain}dialog::backdrop{background:#05100acc}
+.hd{display:flex;justify-content:space-between;align-items:start;gap:12px;padding:18px 20px 0}.hd h2{font-size:30px;padding-top:5px}
+.bd{display:grid;gap:16px;padding:16px 20px 22px}.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+form label input,form label select,form label textarea{margin-top:4px;font-weight:400}
+.pick{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}.pick button[aria-pressed=true]{background:var(--ink);color:var(--card);border-color:var(--ink)}
+.th{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}.th div{position:relative;width:92px;height:92px}.th img{width:100%;height:100%;object-fit:cover;border-radius:6px}.th button{position:absolute;right:-6px;top:-6px;min-height:0;width:34px;height:34px;padding:0;border-radius:50%}
+.add{display:grid;place-items:center;text-align:center;width:92px;height:92px;border:2px dashed var(--soft);border-radius:6px;cursor:pointer;padding:6px}.add:focus-within{outline:3px solid #2b7fff}.add input{position:absolute;opacity:0;width:1px;min-height:0;height:1px;padding:0}
+.ft{display:flex;flex-wrap:wrap;gap:10px}.ft .r{margin-left:auto}
+.gal{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:6px;background:#10221a}.gal img{flex:0 0 100%;width:100%;max-height:60vh;object-fit:contain;scroll-snap-align:center}
+.cm{display:grid;gap:12px}.cm>div{border-top:1px solid var(--line);padding-top:10px}.cm b{margin-right:8px}.cm button{min-height:44px;border:0;background:none;padding:0 4px;font-size:14px;color:var(--soft)}
+.pr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px}
+#toast{position:fixed;inset:auto 16px 20px;margin:auto;width:fit-content;max-width:calc(100% - 32px);background:#10221a;color:#fff;border:1px solid #fff5;border-radius:6px;padding:12px 18px}
+#dt{white-space:pre-wrap}
+</style>
+
+<style>
+#gate{position:fixed;inset:0;z-index:5;overflow:auto;display:grid;place-items:center;background:#00693e;color:#10221a;padding:calc(20px + env(safe-area-inset-top,0px)) 16px 20px}
+#gate form{color-scheme:light;background:#fff;border-radius:12px;padding:26px 24px;width:min(440px,100%);display:grid;gap:14px;box-shadow:inset 0 0 0 5px #fff,inset 0 0 0 8px #00693e,0 8px 0 #0003}
+#gate h2{font-size:34px;color:#00693e}#gate input{background:#fff;border-color:#7d9488;margin-top:4px;font-weight:400}#gate button.alt{background:#fff;border-color:#7d9488}#gerr{color:#b3261e;font-weight:600}
+</style>
+<section id="gate" hidden><form id="gf"><h2 id="gt">Conectando…</h2><p id="gp"></p>
+<div id="gb" style="display:grid;gap:14px" hidden><label>Senha da casa<input id="gs" type="text" autocapitalize="none" autocomplete="off" autocorrect="off" spellcheck="false" required></label>
+<button type="button" class="alt" id="gg">Sugerir uma senha</button><button class="go" id="go">Entrar</button></div><p id="gerr" role="alert"></p></form></section>
+
+<dialog id="D" aria-labelledby="dh"><div id="dg" class="gal" tabindex="0" aria-label="Fotos"></div>
+<div class="hd"><h2 id="dh"></h2><button data-close>Fechar</button></div>
+<div class="bd"><div class="who" id="dw"></div><p class="soft" id="dm"></p><p id="dt"></p>
+<div class="ft" id="da"><button class="go" id="mine">Fui eu</button><button id="done"></button><button id="edit">Editar</button><button class="bad" id="del">Apagar</button></div>
+<h3 style="font-size:23px">Comentários</h3><div class="cm" id="dc"></div>
+<form id="cf"><label>Comentar como<select id="cme" class="me"></select></label><label style="margin-top:10px">Comentário<textarea id="ct" rows="2" maxlength="1000" required></textarea></label><button class="go" style="margin-top:10px">Comentar</button></form>
+</div></dialog>
+
+<dialog id="F" aria-labelledby="fh"><div class="hd"><h2 id="fh">Registrar um erro</h2></div>
+<form id="ff" class="bd">
+<div id="pw"><span class="f">Fotos (até 4)</span><div class="th" id="th"></div><p class="soft" id="ps" role="status"></p></div>
+<label>O que aconteceu?<input id="ti" maxlength="90" required placeholder="Ex.: Leite fora da geladeira a noite toda"></label>
+<div><span class="f">Quem errou?</span><div class="pick" id="pk"></div></div>
+<div class="two"><label>Cômodo<select id="ro"></select></label><label>Dia<input id="da8" type="date" required></label></div>
+<label>Detalhes (opcional)<textarea id="tx" rows="3" maxlength="2000"></textarea></label>
+<label>Quem está registrando<select id="fme" class="me"></select></label>
+<div class="ft"><button class="go" id="save">Publicar no mural</button><button type="button" id="fx">Descartar</button></div>
+</form></dialog>
+
+<dialog id="P" aria-labelledby="ph"><div class="hd"><h2 id="ph">Moradores</h2><button data-close>Fechar</button></div>
+<div class="bd"><p class="soft">Estes nomes aparecem em “Quem errou?”. Vale incluir visitas frequentes e o cachorro.</p>
+<div id="pl" style="display:grid;gap:10px"></div>
+<form id="pf" class="pr"><label>Novo morador<input id="pn" maxlength="30" required autocomplete="off"></label><button class="go" style="align-self:end">Adicionar</button></form>
+<label class="f">Neste aparelho, eu sou<select id="pme" class="me" style="margin-top:4px;font-weight:400"></select></label>
+<button id="out" class="bad" style="justify-self:start">Sair neste aparelho</button>
+</div></dialog>
+<div id="toast" role="status" popover="manual"></div>
+
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-database-compat.js"></script>
+<script>{
+const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const ROOMS=['Cozinha','Sala','Quarto','Banheiro','Área de serviço','Quintal','Garagem','Outro lugar'];
+const COL=['#1f5fbf','#b3261e','#7a3fb0','#a84b00','#00706b','#b01e6b','#55600f','#4a4f5c'];
+let db,assets,ready=false,canWrite=true,posts=[],coms=[],ppl=[],who='',open=null,me='',busy=0;
+let form=null; // {id,pics,fresh,gone,who}
+try{me=localStorage.getItem('mural-eu')||''}catch{}
+const pad=n=>String(n).padStart(2,'0'),today=()=>{const d=new Date;return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())};
+const num=s=>{const[a,b,c]=String(s).split('-');return Date.UTC(+a,b-1,+c)/864e5},okDay=s=>/^\d{4}-\d\d-\d\d$/.test(s);
+const fmt=s=>okDay(s)?new Date(num(s)*864e5).toLocaleDateString('pt-BR',{timeZone:'UTC',day:'numeric',month:'short',year:'numeric'}):'';
+const arr=a=>Array.isArray(a)?a:[];
+const P=id=>ppl.find(p=>p.id===id),name=id=>P(id)?.name||(id?'Morador removido':'Sem assinatura'),live=()=>ppl.filter(p=>!p.off);
+const col=id=>COL[(+P(id)?.color||0)%COL.length];
+const tags=p=>(arr(p.who).length?p.who.map(w=>`<span class="tag" style="background:${col(w)}">${esc(name(w))}</span>`).join(''):'<span class="tag q">Autor desconhecido</span>')+(p.done?'<span class="tag ok">Resolvido</span>':'');
+const put=(el,h)=>{if(el._h===h)return;const f=el.contains(document.activeElement)&&document.activeElement.id;el.innerHTML=el._h=h;pics(el);if(f)$(f)?.focus()};
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){io.unobserve(e.target);paint(e.target)}}),{rootMargin:'300px'});
+const pics=el=>el.querySelectorAll('img[data-f]').forEach(i=>{const u=assets?.cached(i.dataset.f);u?i.src=u:io.observe(i)});
+const paint=async i=>{try{i.src=await assets.load(i.dataset.f)}catch{i.alt='Foto indisponível'}};
+let tt;const toast=m=>{const t=$('toast');t.textContent=m;try{t.hidePopover();t.showPopover()}catch{}clearTimeout(tt);tt=setTimeout(()=>{try{t.hidePopover()}catch{}},4500)};
+const note=m=>{$('note').hidden=!m;$('note').textContent=m||''};
+const fail=e=>toast(e?.code==='PERMISSION_DENIED'?'O banco recusou a gravação. Confira as regras do Firebase.':e?.code==='lento'?'Sem conexão. Mantenha o mural aberto: será enviado quando a internet voltar.':'Não foi possível salvar. Tente de novo.');
+const run=async(f,btn)=>{if(!db||!canWrite){toast('O mural está só para leitura agora.');return false}if(btn)btn.disabled=true;try{await f();return true}catch(e){fail(e);return false}finally{if(btn)btn.disabled=false}};
+const twice=(b,f)=>{if(b.dataset.s){delete b.dataset.s;f();return}const o=b.textContent;b.dataset.s=1;b.textContent='Toque de novo para apagar';setTimeout(()=>{if(b.isConnected&&b.dataset.s){delete b.dataset.s;b.textContent=o}},4000)};
+
+function sign(){
+  const d=[...new Set(posts.map(p=>p.day).filter(okDay))].map(num).sort((a,b)=>a-b);
+  if(!d.length){put($('dig'),'<b>–</b><b>–</b>');$('unit').textContent='dias sem erros';$('rec').textContent='A contagem começa no primeiro registro.';return}
+  const n=Math.max(0,num(today())-d.at(-1));let r=n;d.forEach((x,i)=>{if(i)r=Math.max(r,x-d[i-1])});
+  put($('dig'),[...pad(n)].map(c=>`<b>${c}</b>`).join(''));$('unit').textContent=n===1?'dia sem erros':'dias sem erros';
+  $('rec').textContent=`Recorde da casa: ${r} ${r===1?'dia':'dias'}`;
+}
+function list(){
+  const q=$('fq').value.trim().toLowerCase(),r=$('fr').value,s=$('fs').value;
+  const base=posts.filter(p=>(!r||p.room===r)&&(!s||(s==='done')===!!p.done)&&(!q||[p.title,p.text,p.room,...arr(p.who).map(name)].join(' ').toLowerCase().includes(q)));
+  const has=(p,w)=>w===''||(w==='?'?!arr(p.who).length:arr(p.who).includes(w)),cnt=w=>base.filter(p=>has(p,w)).length;
+  const ids=ppl.filter(p=>!p.off||posts.some(x=>arr(x.who).includes(p.id)));
+  if(who&&who!=='?'&&!ids.some(p=>p.id===who))who='';
+  put($('fw'),[['','Todos'],['?','Autor desconhecido'],...ids.map(p=>[p.id,p.name])].map(([v,l],i)=>`<button id="w${i}" data-w="${esc(v)}" aria-pressed="${who===v}">${esc(l)} ${cnt(v)}</button>`).join(''));
+  const v=base.filter(p=>has(p,who)).sort((a,b)=>String(b.day).localeCompare(String(a.day))||b.at-a.at);
+  put($('grid'),v.map(p=>{const c=coms.filter(c=>c.post===p.id),l=c.at(-1),ph=arr(p.pics);
+    return`<button class="c" id="c-${esc(p.id)}" data-p="${esc(p.id)}">${ph.length?`<span class="ph"><img loading="lazy" alt="" data-f="${esc(ph[0])}">${ph.length>1?`<i>${ph.length} fotos</i>`:''}</span>`:''}<span class="tx"><h3>${esc(p.title)}</h3><span class="who">${tags(p)}</span><span class="soft">${esc(p.room)}, ${esc(fmt(p.day))}</span><span class="last">${l?`<b>${esc(name(l.by))}</b> ${esc(l.text)}`:'Sem comentários ainda'}</span>${c.length>1?`<span class="soft">${c.length} comentários</span>`:''}</span></button>`}).join(''));
+  $('empty').hidden=!!v.length||!ready&&!posts.length&&$('eh').dataset.x==='1';
+  if(ready&&!v.length){const none=!posts.length;
+    $('eh').textContent=none?'Nenhum erro registrado':'Nada com esses filtros';
+    $('ep').textContent=none?(live().length?'Ou a casa está impecável, ou ninguém confessou ainda.':'Comece cadastrando quem mora na casa. Depois é só registrar o primeiro caso.'):'Limpe os filtros para ver todos os registros.';
+    $('eb').hidden=false;$('eb').textContent=none?(live().length?'Registrar o primeiro':'Cadastrar moradores'):'Limpar filtros'}
+}
+function mes(){for(const s of document.querySelectorAll('select.me')){put(s,'<option value="">Sem assinatura</option>'+live().map(p=>`<option value="${esc(p.id)}">${esc(p.name)}</option>`).join(''));s.value=P(me)&&!P(me).off?me:''}}
+function detail(){
+  if(!open)return;const p=posts.find(p=>p.id===open);
+  if(!p){if(ready){$('D').close();toast('Este registro foi apagado.')}return}
+  put($('dg'),arr(p.pics).map((i,n)=>`<img data-f="${esc(i)}" alt="Foto ${n+1}: ${esc(p.title)}">`).join(''));$('dg').hidden=!arr(p.pics).length;
+  $('dh').textContent=p.title;put($('dw'),tags(p));
+  $('dm').textContent=`${p.room}, ${fmt(p.day)}. Registrado por: ${name(p.by)}`;
+  $('dt').textContent=p.text||'';$('dt').hidden=!p.text;
+  $('mine').hidden=!!arr(p.who).length;$('done').textContent=p.done?'Reabrir caso':'Marcar como resolvido';
+  put($('dc'),coms.filter(c=>c.post===p.id).map(c=>`<div><b>${esc(name(c.by))}</b><span class="soft">${esc(new Date(+c.at).toLocaleString('pt-BR',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}))}</span><p style="white-space:pre-wrap">${esc(c.text)}</p><button data-dc="${esc(c.id)}">Apagar comentário</button></div>`).join('')||'<p class="soft">Ninguém comentou ainda. Espaço aberto para defesa.</p>');
+}
+function people(){
+  put($('pl'),live().map(p=>`<div class="pr" style="grid-template-columns:auto minmax(0,1fr) auto;align-items:center"><span class="tag" style="background:${col(p.id)}">${esc(p.name.slice(0,1).toUpperCase())}</span><b>${esc(p.name)}</b><button class="bad" data-off="${esc(p.id)}">Remover</button></div>`).join('')||'<p>Nenhum morador cadastrado.</p>');
+}
+function fdraw(){
+  if(!form)return;
+  put($('pk'),`<button type="button" id="k" data-k="" aria-pressed="${!form.who.length}">Não sei quem foi</button>`+ppl.filter(p=>!p.off||form.who.includes(p.id)).map((p,i)=>`<button type="button" id="k${i}" data-k="${esc(p.id)}" aria-pressed="${form.who.includes(p.id)}">${esc(p.name)}</button>`).join('')+'<button type="button" id="ka" data-add style="border-style:dashed">Adicionar pessoa</button>');
+  const t=$('th');t.querySelectorAll('div').forEach(e=>e.remove());
+  form.pics.forEach(id=>{const d=document.createElement('div');d.innerHTML=`<img alt="Foto anexada" data-f="${esc(id)}"><button type="button" aria-label="Remover foto" data-x="${esc(id)}">×</button>`;t.append(d);pics(d)});
+  let a=t.querySelector('.add');if(!a){a=document.createElement('label');a.className='add';a.innerHTML='Incluir foto<input type="file" id="fi" accept="image/*" multiple>';}
+  t.append(a);a.hidden=form.pics.length>=4||!assets;
+  $('ps').textContent=!assets?'Conectando…':busy?'Enviando foto…':'';
+  $('save').disabled=busy>0;$('fh').textContent=form.id?'Editar registro':'Registrar um erro';$('save').textContent=form.id?'Salvar alterações':'Publicar no mural';
+}
+const all=()=>{sign();list();mes();detail();people();fdraw()};
+function show(d){if(!d.open)d.showModal()}
+function openForm(p){
+  form={id:p?.id||null,pics:[...arr(p?.pics)],fresh:[],gone:[],who:[...arr(p?.who)]};
+  $('ti').value=p?.title||'';$('tx').value=p?.text||'';$('ro').value=p?.room||ROOMS[0];$('da8').max=today();$('da8').value=p?.day||today();
+  $('fme').parentElement.hidden=!!p;fdraw();show($('F'));
+}
+const drop=ids=>ids.forEach(i=>assets?.delete(i).catch(()=>{}));
+function discard(){if(form)drop(form.fresh);form=null;$('F').close()}
+async function shrink(f){
+  const u=URL.createObjectURL(f);
+  try{const i=new Image;i.src=u;await i.decode();const k=Math.min(1,1280/Math.max(i.naturalWidth,i.naturalHeight)),c=document.createElement('canvas');
+    c.width=Math.max(1,i.naturalWidth*k|0);c.height=Math.max(1,i.naturalHeight*k|0);const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(i,0,0,c.width,c.height);
+    return await new Promise((a,b)=>c.toBlob(v=>v?a(v):b(Error('img')),'image/jpeg',.72))}finally{URL.revokeObjectURL(u)}
+}
+async function pick(files){
+  const mine=form,left=4-form.pics.length-busy;if(files.length>left)toast('Cada registro aceita até 4 fotos.');
+  for(const f of files.slice(0,Math.max(0,left))){busy++;fdraw();
+    try{let b;try{b=await shrink(f)}catch{toast('Este arquivo não abriu como foto. Tente JPG ou PNG.');continue}
+      const r=await assets.upload(b);if(form===mine){form.pics.push(r.id);form.fresh.push(r.id)}else drop([r.id])}
+    catch(e){toast(e?.code==='unsupported_type'?e.message:'A foto não foi enviada. Tente de novo.')}finally{busy--;fdraw()}}
+}
+// eventos
+$('fr').innerHTML='<option value="">Todos</option>'+ROOMS.map(r=>`<option>${r}</option>`).join('');$('ro').innerHTML=ROOMS.map(r=>`<option>${r}</option>`).join('');
+for(const i of['fq','fr','fs'])$(i).addEventListener('input',list);
+$('new').onclick=()=>openForm();$('ppl').onclick=()=>{people();show($('P'))};
+$('eb').onclick=()=>{if(posts.length){$('fq').value=$('fr').value=$('fs').value=who='';list()}else live().length?openForm():show($('P'))};
+$('fw').onclick=e=>{const b=e.target.closest('[data-w]');if(b){who=b.dataset.w;list()}};
+$('grid').onclick=e=>{const b=e.target.closest('[data-p]');if(b){open=b.dataset.p;detail();show($('D'));$('D').scrollTop=0}};
+$('D').addEventListener('close',()=>{open=null;$('ct').value=''});
+document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>b.closest('dialog').close());
+document.querySelectorAll('select.me').forEach(s=>s.onchange=()=>{me=s.value;try{localStorage.setItem('mural-eu',me)}catch{}mes()});
+$('F').addEventListener('cancel',e=>{e.preventDefault();if(form&&!$('ti').value&&!$('tx').value&&!form.fresh.length)discard()});
+$('fx').onclick=discard;
+$('th').addEventListener('change',e=>{if(e.target.id==='fi'){const f=[...e.target.files];e.target.value='';pick(f)}});
+$('th').addEventListener('click',e=>{const b=e.target.closest('[data-x]');if(!b)return;const i=b.dataset.x;form.pics=form.pics.filter(x=>x!==i);if(form.fresh.includes(i)){form.fresh=form.fresh.filter(x=>x!==i);drop([i])}else form.gone.push(i);fdraw()});
+$('pk').onclick=e=>{const b=e.target.closest('button');if(!b)return;if('add'in b.dataset){show($('P'));$('pn').focus();return}const k=b.dataset.k;form.who=!k?[]:form.who.includes(k)?form.who.filter(x=>x!==k):[...form.who,k];fdraw()};
+$('ff').onsubmit=async e=>{e.preventDefault();const t=$('ti').value.trim();if(!t||busy)return;const f=form,b={title:t,text:$('tx').value.trim(),room:$('ro').value,day:$('da8').value,who:f.who,pics:f.pics};
+  const ok=await run(()=>f.id?db.doc('posts/'+f.id).update(b):db.collection('posts').add({...b,by:me,done:false,at:Date.now()}),$('save'));
+  if(ok){drop(f.gone);form=null;$('F').close();toast(f.id?'Registro atualizado.':'Publicado no mural.')}};
+$('edit').onclick=()=>openForm(posts.find(p=>p.id===open));
+$('done').onclick=e=>{const p=posts.find(p=>p.id===open);run(()=>db.doc('posts/'+p.id).update({done:!p.done}),e.target)};
+$('mine').onclick=e=>{if(!P(me)||P(me).off){toast('Antes, diga quem você é em “Comentar como”.');$('cme').focus();return}run(()=>db.doc('posts/'+open).update({who:[me]}),e.target)};
+$('del').onclick=e=>twice(e.target,()=>{const p=posts.find(p=>p.id===open);e.target.textContent='Apagar';run(async()=>{const cs=coms.filter(c=>c.post===p.id);await db.doc('posts/'+p.id).delete();drop(arr(p.pics));for(const c of cs)await db.doc('comments/'+c.id).delete()},e.target)});
+$('dc').onclick=e=>{const b=e.target.closest('[data-dc]');if(b)twice(b,()=>run(()=>db.doc('comments/'+b.dataset.dc).delete(),b))};
+$('cf').onsubmit=async e=>{e.preventDefault();const t=$('ct').value.trim();if(t&&await run(()=>db.collection('comments').add({post:open,by:me,text:t,at:Date.now()}),e.submitter))$('ct').value=''};
+$('pf').onsubmit=async e=>{e.preventDefault();const n=$('pn').value.trim();if(!n)return;
+  if(live().some(p=>p.name.toLowerCase()===n.toLowerCase())){toast('Esse nome já está na lista.');return}
+  if(await run(()=>db.collection('people').add({name:n,color:ppl.length%COL.length,at:Date.now()}),e.submitter)){$('pn').value='';$('pn').focus()}};
+$('pl').onclick=e=>{const b=e.target.closest('[data-off]');if(b)run(()=>db.doc('people/'+b.dataset.off).update({off:true}),b)};
+setInterval(sign,6e4);
+
+// Firebase (mesmo projeto da lista de compras). Tudo é cifrado neste aparelho antes de ir ao banco.
+const ROOT='mural-dos-erros',ITER=600000;
+const te=new TextEncoder,td=new TextDecoder;
+const b64=u=>{u=new Uint8Array(u);let s='';for(let i=0;i<u.length;i+=32768)s+=String.fromCharCode(...u.subarray(i,i+32768));return btoa(s)},un=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+const AES={name:'AES-GCM',length:256},imp=(raw,ex=false)=>crypto.subtle.importKey('raw',raw,AES,ex,['encrypt','decrypt']);
+const seal=async(k,path,bytes)=>{const iv=crypto.getRandomValues(new Uint8Array(12));return b64(iv)+'.'+b64(await crypto.subtle.encrypt({name:'AES-GCM',iv,additionalData:te.encode(path)},k,bytes))};
+const unseal=async(k,path,s)=>{const[a,b]=s.split('.');return new Uint8Array(await crypto.subtle.decrypt({name:'AES-GCM',iv:un(a),additionalData:te.encode(path)},k,un(b)))};
+const derive=async(pw,salt,iterations)=>crypto.subtle.deriveKey({name:'PBKDF2',hash:'SHA-256',salt,iterations},await crypto.subtle.importKey('raw',te.encode(pw),'PBKDF2',false,['deriveKey']),AES,false,['encrypt','decrypt']);
+const tidy=s=>s.normalize('NFKC').trim().replace(/\s+/g,' ').toLowerCase();
+const WORDS='abacaxi abelha agulha alface ameixa amora anel areia arroz aveia balde banana barco bolo botao bule cabide cacau cadeira cajueiro caneca canoa caqui cesta chave chinelo chuva coco colher coral corda cuscuz dado dente escada esponja estrela farinha feijao figo fogao folha forno galho garfo gaveta gelo goiaba janela jarra jaca laranja lenha limao lua luva mala manga martelo melao mesa milho moeda muro navio ninho nuvem ovelha panela papel pato pedra peixe pente pera pilha pipa pipoca porta prato prego queijo quiabo rede relogio rio roda rolha sabao sal sapato sino sofa sopa tambor tapete tatu teto tijolo toalha tomate torneira trigo trilho tucano uva vaso vela vento vidro violao xale xicara zebra'.split(' ');
+const rnd=n=>{const m=Math.floor(2**32/n)*n,a=new Uint32Array(1);do crypto.getRandomValues(a);while(a[0]>=m);return a[0]%n};
+
+let fb=null,key=null,cofre=null;
+const late=(p,ms=12000)=>{let t;return Promise.race([p,new Promise((_,r)=>t=setTimeout(()=>r({code:'lento'}),ms))]).finally(()=>clearTimeout(t))};
+const nid=()=>fb.ref(ROOT).push().key,okId=s=>/^[\w-]{1,60}$/.test(s);
+const newest={};
+const store={
+  doc:p=>({
+    update:async d=>{const[c,i]=p.split('/'),cur=newest[c]?.get(i);if(!cur)throw Error('sumiu');const{id,...o}=cur;await store.put(c,i,{...o,...d})},
+    delete:()=>late(fb.ref(ROOT+'/'+p).remove())}),
+  put:async(c,i,o)=>late(fb.ref(`${ROOT}/${c}/${i}`).set(await seal(key,c+'/'+i,te.encode(JSON.stringify(o))))),
+  collection:c=>({
+    add:o=>store.put(c,nid(),o),
+    onSnapshot:(next,err)=>{let n=0;const memo=new Map;
+      fb.ref(ROOT+'/'+c).on('value',async s=>{const me=++n,v=s.val()||{},out=[];
+        for(const[i,t]of Object.entries(v)){if(typeof t!=='string'||!okId(i))continue;const m=memo.get(i);
+          if(m?.t===t){out.push(m.o);continue}
+          try{const o={...JSON.parse(td.decode(await unseal(key,c+'/'+i,t))),id:i};memo.set(i,{t,o});out.push(o)}catch{}}
+        if(me===n){newest[c]=new Map(out.map(o=>[o.id,o]));next(out)}},err)}})};
+const urls=new Map,wait=new Map,photos={
+  cached:i=>urls.get(i),
+  load:i=>{if(!okId(i))return Promise.reject();if(urls.has(i))return Promise.resolve(urls.get(i));if(wait.has(i))return wait.get(i);
+    const p=(async()=>{let c,t;try{c=await caches.open('mural-fotos');t=await(await c.match('/_foto/'+i))?.text()}catch{}
+      if(!t){t=(await fb.ref(`${ROOT}/fotos/${i}`).once('value')).val();if(!t)throw Error('sem foto');c?.put('/_foto/'+i,new Response(t)).catch(()=>{})}
+      const u=URL.createObjectURL(new Blob([await unseal(key,'fotos/'+i,t)],{type:'image/jpeg'}));urls.set(i,u);return u})().finally(()=>wait.delete(i));
+    wait.set(i,p);return p},
+  upload:async b=>{const i=nid();await late(fb.ref(`${ROOT}/fotos/${i}`).set(await seal(key,'fotos/'+i,await b.arrayBuffer())),60000);urls.set(i,URL.createObjectURL(b));return{id:i}},
+  delete:async i=>{if(!okId(i))return;await fb.ref(`${ROOT}/fotos/${i}`).remove();try{(await caches.open('mural-fotos')).delete('/_foto/'+i)}catch{}}};
+
+const gate=(t,p,f)=>{$('gate').hidden=false;$('gt').textContent=t;$('gp').textContent=p;$('gb').hidden=!f;$('gg').hidden=f!=='new';$('go').textContent=f==='new'?'Criar senha e abrir':'Entrar';if(f)$('gs').focus()};
+const keep=(raw,salt)=>{try{localStorage.setItem('mural-chave',JSON.stringify({k:b64(raw),s:salt}))}catch{}};
+const forget=()=>{try{localStorage.removeItem('mural-chave')}catch{}};
+const readCofre=()=>late(fb.ref(ROOT+'/cofre').once('value')).then(s=>s.val());
+const ask=()=>cofre?gate('Mural dos erros da casa','Digite a senha da casa. Ela fica guardada neste aparelho.','in'):gate('Crie a senha da casa','Todos usarão esta senha para abrir o mural. Anote: se ela for perdida, não há como recuperar os registros.','new');
+$('gg').onclick=()=>{$('gs').value=Array.from({length:5},()=>WORDS[rnd(WORDS.length)]).join('-')+'-'+(10+rnd(90))};
+$('gf').onsubmit=async e=>{e.preventDefault();const pw=tidy($('gs').value),b=$('go');$('gerr').textContent='';
+  if(!cofre&&pw.length<12){$('gerr').textContent='Use pelo menos 12 caracteres, ou toque em “Sugerir uma senha”.';return}
+  b.disabled=true;const o=b.textContent;b.textContent='Abrindo…';
+  try{let raw;
+    if(!cofre){raw=crypto.getRandomValues(new Uint8Array(32));const salt=crypto.getRandomValues(new Uint8Array(16));
+      const mine={v:1,iter:ITER,salt:b64(salt),chave:await seal(await derive(pw,salt,ITER),'cofre',raw)};
+      const r=await late(fb.ref(ROOT+'/cofre').transaction(x=>x===null?mine:undefined));
+      cofre=r.snapshot.val();if(!r.committed){ask();$('gerr').textContent='Alguém acabou de criar a senha em outro aparelho. Use aquela.';return}
+    }else try{raw=await unseal(await derive(pw,un(cofre.salt),Math.min(5e6,+cofre.iter||ITER)),'cofre',cofre.chave)}catch{$('gerr').textContent='Senha incorreta.';return}
+    keep(raw,cofre.salt);await enter(raw);$('gs').value='';if(!live().length){people();show($('P'))}
+  }catch(x){$('gerr').textContent=x?.code==='PERMISSION_DENIED'?'O banco recusou a gravação. Confira as regras do Firebase.':'Sem resposta do banco. Verifique a internet e tente de novo.'}
+  finally{b.disabled=false;if(b.textContent==='Abrindo…')b.textContent=o}};
+$('out').onclick=()=>{forget();try{caches.delete('mural-fotos')}catch{}location.reload()};
+
+async function enter(raw){
+  key=await imp(raw);db=store;assets=photos;$('gate').hidden=true;
+  const slow=setTimeout(()=>note('O mural ainda não respondeu. Verifique a internet; ele aparece assim que responder.'),10000);
+  const off=e=>{clearTimeout(slow);canWrite=false;note(e?.code==='PERMISSION_DENIED'?'O banco recusou a leitura. Confira as regras do Firebase.':'A conexão com o mural caiu. Recarregue a página.');if(!ready)$('eh').textContent='Mural indisponível'};
+  const got={},by=a=>a.sort((x,y)=>x.at-y.at),num0=p=>({...p,at:+p.at||0});
+  await new Promise(done=>{const sub=(c,f)=>db.collection(c).onSnapshot(a=>{f(a.map(num0));got[c]=1;
+      if(!ready&&got.posts&&got.people&&got.comments){ready=true;clearTimeout(slow);note('');done()}all()},e=>{off(e);done()});
+    sub('posts',a=>posts=a);sub('comments',a=>coms=by(a));sub('people',a=>ppl=by(a).map(p=>({...p,name:String(p.name||'?')})));setTimeout(done,10000)});
+}
+// Ao voltar para o app, reconecta para buscar o que mudou.
+let hid=0;document.addEventListener('visibilitychange',()=>{if(document.hidden)hid=Date.now();else{sign();if(fb&&hid&&Date.now()-hid>15000){fb.goOffline();fb.goOnline()}}});
+
+async function boot(){
+  mes();
+  if(!self.firebase||!self.crypto?.subtle){gate('Não foi possível abrir','Verifique a internet e recarregue a página.');return}
+  fb=firebase.initializeApp({databaseURL:'https://lista-de-compras-c2430-default-rtdb.firebaseio.com'}).database();
+  let s=null;try{s=JSON.parse(localStorage.getItem('mural-chave'))}catch{}
+  if(s?.k){enter(un(s.k));fb.ref(ROOT+'/cofre').on('value',x=>{if(x.val()?.salt!==s.s){forget();location.reload()}},()=>{});return}
+  gate('Conectando…','');
+  for(;;)try{cofre=await readCofre();break}catch(e){if(e?.code==='PERMISSION_DENIED'||/permission/i.test(e?.message||'')){gate('Banco bloqueado','As regras do Firebase não liberam o caminho “mural-dos-erros”. Veja o README do projeto.');return}gate('Sem conexão','Tentando de novo. Verifique a internet.')}
+  ask();
+}
+boot();
+if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+}</script>
+</body></html>
