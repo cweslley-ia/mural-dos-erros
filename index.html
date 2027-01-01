@@ -299,7 +299,7 @@ const readCofre=()=>late(fb.ref(ROOT+'/cofre').once('value')).then(s=>s.val());
 const ask=()=>cofre?gate('Mural dos erros da casa','Digite a senha da casa. Ela fica guardada neste aparelho.','in'):gate('Crie a senha da casa','Todos usarão esta senha para abrir o mural. Anote: se ela for perdida, não há como recuperar os registros.','new');
 $('gg').onclick=()=>{$('gs').value=Array.from({length:5},()=>WORDS[rnd(WORDS.length)]).join('-')+'-'+(10+rnd(90))};
 $('gf').onsubmit=async e=>{e.preventDefault();const pw=tidy($('gs').value),b=$('go');$('gerr').textContent='';
-  if(!cofre&&pw.length<12){$('gerr').textContent='Use pelo menos 12 caracteres, ou toque em “Sugerir uma senha”.';return}
+  if(!cofre&&pw.length<6){$('gerr').textContent='Use pelo menos 6 caracteres, ou toque em “Sugerir uma senha”.';return}
   b.disabled=true;const o=b.textContent;b.textContent='Abrindo…';
   try{let raw;
     if(!cofre){raw=crypto.getRandomValues(new Uint8Array(32));const salt=crypto.getRandomValues(new Uint8Array(16));
